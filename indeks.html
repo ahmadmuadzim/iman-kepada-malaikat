@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Iman kepada Malaikat – PAI Kelas VII</title>
+<meta name="claude:search" content="Aplikasi belajar PAI dan Budi Pekerti SMP kelas VII tentang iman kepada malaikat. Siswa membuka kartu sepuluh malaikat, menjodohkan tugas, mengerjakan LKPD, kuis, refleksi, lalu mendapat sertifikat.">
+<style>
+:root{--bg:#eef1fb;--card:#fff;--ink:#17204a;--mut:#525b80;--line:#cdd3ea;--pri:#2f3f9e;--on:#fff;--gold:#f2bd45;--ok:#12704a;--no:#a8322d;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1330;--card:#19204a;--ink:#eef0ff;--mut:#b4bbe0;--line:#343d73;--pri:#aebcff;--on:#10163a;--ok:#79dcae;--no:#ff9d97;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0e1330;--card:#19204a;--ink:#eef0ff;--mut:#b4bbe0;--line:#343d73;--pri:#aebcff;--on:#10163a;--ok:#79dcae;--no:#ff9d97;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}
+header,main{max-width:46rem;margin:auto;padding:.75rem 1rem}
+h1,h2,h3{line-height:1.25;margin:.4em 0}
+.hero{background:radial-gradient(circle at 50% -20%,#f2bd45 0,#4b4d9c 38%,#17204a 75%);color:#fff;border-radius:1.5rem 1.5rem .4rem .4rem;padding:2.5rem 1.2rem 1.5rem;text-align:center}
+nav{display:flex;gap:.35rem;overflow-x:auto;padding:.4rem 0}
+button,input,textarea,select{font:inherit;color:inherit;border:1.5px solid var(--line);background:var(--card);border-radius:.7rem;padding:.55rem .8rem;min-height:2.75rem}
+button{cursor:pointer}button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid var(--gold)}
+nav button{white-space:nowrap}
+.pri,nav [aria-current]{background:var(--pri);color:var(--on);border-color:var(--pri)}
+input,textarea,select{width:100%}
+progress{width:100%;accent-color:var(--gold)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:1rem;margin:.8rem 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(9rem,1fr));gap:.5rem}
+.opt{display:block;width:100%;text-align:left;margin:.4rem 0}
+.sel{border:3px solid var(--gold)}
+.ok{color:var(--ok);font-weight:600}.no{color:var(--no);font-weight:600}
+.mut{color:var(--mut)}
+.cert{text-align:center;border:6px double var(--gold)}
+@media print{header,nav,.noprint,main>:not(.cert){display:none!important}body{background:#fff;color:#000}.cert{background:#fff}}
+</style>
+</head>
+<body>
+<header>
+<nav id="nav" aria-label="Menu belajar"></nav>
+<progress id="bar" max="5" value="0" aria-label="Kemajuan belajar"></progress>
+<div class="noprint"><span id="pct" class="mut"></span>
+<button onclick="size(-1)" aria-label="Perkecil teks">A−</button>
+<button onclick="size(1)" aria-label="Perbesar teks">A+</button>
+<button onclick="speak()">🔊 Bacakan</button>
+<button onclick="speechSynthesis.cancel()">🔇 Diam</button></div>
+</header>
+<main id="app"></main>
+<script>
+const M=[
+["Jibril","Menyampaikan wahyu Allah kepada para nabi dan rasul","Jujur dan amanah saat menyampaikan pesan"],
+["Mikail","Mengatur hujan dan membagikan rezeki","Bersyukur, rajin berusaha, dan mau berbagi"],
+["Israfil","Meniup sangkakala pada hari Kiamat","Menyiapkan bekal amal sejak sekarang"],
+["Izrail (Malakul Maut)","Mencabut nyawa","Tidak menunda tobat dan kebaikan"],
+["Munkar","Bersama Nakir, menanyai manusia di alam kubur","Menguatkan akidah"],
+["Nakir","Bersama Munkar, menanyai manusia di alam kubur","Mengamalkan ajaran Al-Qur’an"],
+["Raqib","Mencatat amal baik","Semangat berbuat baik walau tak dilihat orang"],
+["Atid","Mencatat amal buruk","Menjaga lisan, jari, dan perbuatan"],
+["Malik","Menjaga neraka","Menjauhi maksiat"],
+["Ridwan","Menjaga surga","Taat beribadah dan berakhlak mulia"]];
+/* [soal, pilihan (pertama = benar), petunjuk, pembahasan] */
+const Q=[
+["Iman kepada malaikat merupakan rukun iman yang ke …",["Dua","Satu","Tiga","Lima"],"Urutannya setelah iman kepada Allah.","Rukun iman kedua, sesuai hadis Jibril (HR. Muslim)."],
+["Malaikat yang menyampaikan wahyu adalah …",["Jibril","Mikail","Israfil","Ridwan"],"Ia mendatangi Nabi Muhammad saw. di Gua Hira.","Jibril menyampaikan wahyu, termasuk Al-Qur’an."],
+["Sifat malaikat yang tepat adalah …",["Selalu taat kepada Allah","Kadang membantah perintah","Membutuhkan makan","Memiliki hawa nafsu"],"Ingat QS. At-Tahrim ayat 6.","Malaikat tidak durhaka dan selalu mengerjakan perintah-Nya."],
+["Dina yakin Raqib dan Atid mencatat amalnya. Sikap yang paling sesuai saat ujian tanpa pengawas adalah …",["Tetap mengerjakan dengan jujur","Menyontek sedikit saja","Jujur hanya jika ada teman","Menunggu teman memberi jawaban"],"Apakah catatan amal bergantung pada pengawas?","Keyakinan ini melahirkan kejujuran, ada atau tidak ada pengawas."],
+["Raka sering menunda salat karena asyik bermain gim. Langkah paling efektif berdasarkan imannya kepada malaikat adalah …",["Memasang alarm azan dan berhenti bermain saat berbunyi","Salat hanya ketika diingatkan orang tua","Menggabungkan semua salat di malam hari","Bermain lebih cepat tanpa mengubah jadwal"],"Pilih kebiasaan yang bisa dilakukan sendiri.","Sadar amal dicatat mendorong disiplin yang direncanakan."],
+["Pasangan malaikat dan tugas yang benar adalah …",["Mikail – membagikan rezeki","Israfil – menjaga surga","Malik – mencatat amal","Ridwan – meniup sangkakala"],"Mikail juga berkaitan dengan hujan.","Mikail mengatur hujan dan rezeki atas perintah Allah."]];
+const P=[["Membuang sampah pada tempatnya walau tak ada yang melihat",1],["Mengejek teman di grup kelas",0],["Mengembalikan uang kembalian yang berlebih",1],["Menyalin PR teman lalu mengaku buatan sendiri",0],["Bangun pagi dan salat Subuh tepat waktu",1],["Menyebarkan kabar yang belum jelas",0]];
+const T=["Beranda","Apersepsi","Materi","Game","LKPD","Kuis","Refleksi","Sertifikat"];
+const fresh=()=>({tab:0,nama:"",seen:false,game:null,lkpd:null,kuis:null,ref:null,txt:{}});
+let S=fresh();try{Object.assign(S,JSON.parse(localStorage.getItem("malaikat")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("malaikat",JSON.stringify(S))}catch(e){}};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";");
+const mix=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+let fs=16;function size(d){fs=Math.min(22,Math.max(14,fs+2*d));document.documentElement.style.fontSize=fs+"px"}
+function speak(){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance($("app").innerText);u.lang="id-ID";speechSynthesis.speak(u)}
+const done=()=>[S.seen,S.game!=null,S.lkpd!=null,S.kuis!=null,S.ref!=null];
+function status(){const n=done().filter(Boolean).length;$("bar").value=n;$("pct").textContent=n*20+"% selesai ";save()}
+function go(i){speechSynthesis.cancel();S.tab=i;
+$("nav").innerHTML=T.map((t,k)=>`<button ${k==i?'aria-current="page"':''} onclick="go(${k})">${t}</button>`).join("");
+V[i]();status();scrollTo(0,0)}
+const next=i=>`<button class="pri noprint" onclick="go(${i})">Lanjut ke ${T[i]}</button>`;
+const draw=h=>$("app").innerHTML=h;
+const field=(k,label)=>`<label>${label}<textarea rows="3" oninput="S.txt['${k}']=this.value;save()">${esc(S.txt[k]||"")}</textarea></label>`;
+let G,L,K;
+const V=[
+()=>draw(`<div class="hero"><p dir="rtl" lang="ar" style="font-size:1.6rem">وَمَلَٰئِكَتِهِ</p><h1>Iman kepada Malaikat Allah Swt.</h1><p>Yang tak terlihat, tetapi membuat kita menjaga sikap.<br>PAI dan Budi Pekerti, SMP kelas VII (Fase D)</p></div>
+<div class="box"><label>Nama lengkapmu<input value="${esc(S.nama)}" maxlength="50" oninput="S.nama=this.value;save()"></label></div>${next(1)}
+<p><button onclick="if(this.dataset.y){S=fresh();go(0)}else{this.dataset.y=1;this.textContent='Ketuk sekali lagi untuk menghapus kemajuan'}">Mulai dari awal</button></p>`),
+()=>draw(`<div class="box"><h2>Coba bayangkan</h2><p>Kamu sendirian di kelas dan menemukan uang Rp20.000 di bawah meja. Tidak ada teman, guru, atau CCTV.</p>${field("a","Apa yang kamu lakukan? Mengapa?")}<p><b>Pertanyaan pemantik:</b> Benarkah tidak ada yang tahu? Bagaimana keyakinan pada sesuatu yang gaib bisa mengubah perilaku kita?</p></div>
+<div class="box"><h2>Tujuan pembelajaran</h2><ol><li>Menjelaskan tugas utama sepuluh malaikat Allah.</li><li>Mencirikan perilaku yang mencerminkan iman kepada malaikat.</li><li>Menghubungkan iman kepada malaikat dengan peningkatan kedisiplinan diri.</li></ol></div>${next(2)}`),
+()=>{S.seen=true;draw(`<h2>Pondasi keimanan</h2><div class="box"><p>Iman kepada malaikat adalah <b>rukun iman kedua</b>: meyakini dengan hati bahwa malaikat itu ada, makhluk Allah yang diciptakan dari cahaya (HR. Muslim), selalu taat (QS. At-Tahrim: 6), dan tidak dapat kita lihat dalam wujud aslinya.</p><p>Dalilnya antara lain QS. Al-Baqarah: 285. Wahyu disampaikan melalui Jibril, sehingga mengimani malaikat berkaitan erat dengan mengimani kitab dan rasul.</p></div>
+<h2>Sepuluh malaikat</h2><p class="mut">Ketuk kartu untuk melihat tugas dan teladan sikapnya.</p><div class="grid">${M.map((m,i)=>`<button aria-expanded="false" onclick="flip(this,${i})"><b>${m[0]}</b></button>`).join("")}</div>
+<h2>Perilaku orang beriman kepada malaikat</h2><div class="box"><ul><li>Jujur, baik saat diawasi maupun sendirian.</li><li>Menjaga ucapan dan unggahan.</li><li>Disiplin beribadah dan menepati janji.</li><li>Gemar berbuat baik tanpa mencari pujian.</li></ul><p><b>Menuju disiplin:</b> yakin amal dicatat (QS. Al-Infitar: 10–12) → mawas diri → memilih yang benar → diulang → menjadi kebiasaan.</p></div>${next(3)}`)},
+()=>{G={s:null,n:0,x:0};draw(`<h2>Game: pasangkan cahaya tugas</h2><p>Ketuk satu nama, lalu ketuk tugasnya. Skor awal 100, berkurang 5 tiap salah.</p><p id="fb" aria-live="polite">${S.game!=null?"Skor terakhirmu: "+S.game:""}</p><div style="display:grid;grid-template-columns:1fr 1.6fr;gap:.5rem;align-items:start"><div>${mix([0,1,2,3,6,7,8,9]).map(i=>`<button class="opt" onclick="pick(this,${i})">${M[i][0]}</button>`).join("")}</div><div>${mix([0,1,2,3,6,7,8,9]).map(i=>`<button class="opt" onclick="match(this,${i})">${M[i][1]}</button>`).join("")}</div></div><p class="mut">Munkar dan Nakir bertugas bersama menanyai manusia di alam kubur.</p>${next(4)}`)},
+()=>{L=mix(P);draw(`<h2>LKPD digital</h2><h3>1. Cerminan iman atau bukan?</h3>${L.map((p,i)=>`<div class="box"><label>${p[0]}<select id="s${i}"><option value="">Pilih jawaban</option><option value="1">Mencerminkan iman</option><option value="0">Tidak mencerminkan</option></select></label><span id="r${i}"></span></div>`).join("")}<button class="pri" onclick="check()">Periksa Jawaban</button><p id="fb" aria-live="polite"></p>
+<h3>2. Studi kasus</h3><div class="box"><p>Sinta sering terlambat salat Subuh dan sekolah karena menonton video sampai larut.</p>${field("b","Analisis penyebabnya dan hubungkan dengan iman kepada malaikat.")}${field("c","Rancang 3 langkah disiplin untuk Sinta (atau dirimu) selama seminggu.")}<p class="mut">Jawaban uraian ini dinilai oleh gurumu.</p></div>${next(5)}`)},
+()=>{K={i:0,p:0,t:0,w:0};quiz()},
+()=>draw(`<h2>Refleksi</h2><div class="box">${field("d","Hal baru apa yang kamu pelajari?")}${field("e","Bagian mana yang masih sulit?")}${field("f","Satu kebiasaan disiplin yang akan kamu mulai besok:")}<p>Bagaimana pemahamanmu?</p>${["😊 Saya sudah paham","😐 Saya masih perlu latihan","😕 Saya masih bingung"].map((x,i)=>`<button class="opt ${S.ref==i?'sel':''}" aria-pressed="${S.ref==i}" onclick="S.ref=${i};go(6)">${x}</button>`).join("")}</div>${next(7)}`),
+()=>{const d=done(),B=[["🏅 Penjelajah Cahaya",S.seen],["⭐ Penghafal Tugas Malaikat",S.game>=80],["🧠 Pengamat Akhlak",S.lkpd>=80],["🎯 Master Kuis",S.kuis>=80],["🏆 Pribadi Disiplin",d.every(Boolean)]],
+miss=["Materi","Game","LKPD","Kuis","Refleksi"].filter((x,i)=>!d[i]),score=Math.round((S.game+S.lkpd+S.kuis)/3);
+draw(`<h2>Hasil belajar</h2><div class="box"><p>Game: ${S.game??"belum"}<br>LKPD: ${S.lkpd??"belum"}<br>Kuis: ${S.kuis??"belum"}</p>${B.map(b=>`<p class="${b[1]?'ok':'mut'}">${b[0]}: ${b[1]?"diraih":"belum diraih"}</p>`).join("")}</div>`+
+(miss.length||!S.nama.trim()?`<div class="box">Untuk membuka sertifikat: ${miss.length?"selesaikan "+miss.join(", ")+". ":""}${S.nama.trim()?"":"Isi namamu di Beranda."}</div>`:`<div class="box cert"><h2>Sertifikat Penyelesaian</h2><p>Diberikan kepada</p><h1>${esc(S.nama)}</h1><p>telah menyelesaikan pembelajaran<br><b>Iman kepada Malaikat Allah Swt.</b></p><h3>Skor akhir: ${score}</h3><p>${new Date().toLocaleDateString("id-ID",{dateStyle:"long"})}</p></div><p class="noprint mut">Simpan sertifikat: pakai menu Export → PDF pada halaman ini, atau ambil tangkapan layar.</p>`))}];
+function flip(b,i){const o=b.getAttribute("aria-expanded")!="true";b.setAttribute("aria-expanded",o);b.innerHTML=`<b>${M[i][0]}</b>`+(o?`<br>${M[i][1]}.<br><span class="mut">Teladan sikap: ${M[i][2]}.</span>`:"")}
+function pick(b,i){document.querySelectorAll(".sel").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");G.s=[b,i]}
+function match(b,i){const f=$("fb");if(!G.s){f.textContent="Pilih nama malaikat dulu.";return}
+if(G.s[1]==i){b.disabled=G.s[0].disabled=true;b.textContent="✓ "+M[i][0]+": "+M[i][1];G.s[0].classList.remove("sel");G.s=null;G.n++;f.className="ok";f.textContent="Tepat!";
+if(G.n==8){S.game=Math.max(0,100-5*G.x);f.textContent="Semua terpasang! Skor: "+S.game;status()}}
+else{G.x++;f.className="no";f.textContent=`Belum tepat. ${M[G.s[1]][0]} berkaitan dengan teladan: ${M[G.s[1]][2].toLowerCase()}.`}}
+function check(){const f=$("fb");if(L.some((p,i)=>$("s"+i).value==="")){f.className="no";f.textContent="Lengkapi semua pilihan dulu.";return}
+let n=0;L.forEach((p,i)=>{const ok=+$("s"+i).value==p[1];n+=ok;$("r"+i).className=ok?"ok":"no";$("r"+i).textContent=ok?"✓ Tepat":"✗ Pikirkan lagi: apakah kamu tetap nyaman jika perbuatan ini dicatat malaikat?"});
+S.lkpd=Math.round(n/6*100);f.className="";f.textContent=`${n} dari 6 tepat. Kamu boleh memperbaiki lalu memeriksa lagi.`;status()}
+function quiz(){const q=Q[K.i];K.t=0;draw(`<h2>Kuis: soal ${K.i+1} dari ${Q.length}</h2><progress max="${Q.length}" value="${K.i}"></progress><div class="box"><p><b>${q[0]}</b></p>${mix(q[1].map((x,i)=>i)).map(i=>`<button class="opt ans" onclick="ans(this,${i})">${q[1][i]}</button>`).join("")}<p id="fb" aria-live="polite"></p></div>`)}
+function ans(b,i){const q=Q[K.i],f=$("fb");K.t++;b.disabled=true;
+if(i&&K.t<2){f.className="no";f.textContent="Belum tepat. Petunjuk: "+q[2];return}
+if(!i)K.p+=K.t==1?1:.5;if(K.t>1||i)K.w++;
+document.querySelectorAll(".ans").forEach(x=>x.disabled=true);
+f.className=i?"no":"ok";f.innerHTML=(i?"Jawaban yang tepat: "+q[1][0]+". ":"Tepat! ")+q[3]+'<br><button class="pri" onclick="forward()">Lanjut</button>'}
+function forward(){if(++K.i<Q.length)return quiz();S.kuis=Math.round(K.p/Q.length*100);status();
+draw(`<h2>Skor kuis: ${S.kuis}</h2><div class="box">${K.w>=3?`Beberapa soal masih perlu dikuatkan. Baca lagi materinya, lalu coba ulang.<br><button onclick="go(2)">Buka Materi</button>`:"Bagus! Pertahankan pemahamanmu dan wujudkan dalam sikap."}</div><button onclick="go(5)">Ulangi kuis</button> ${next(6)}`)}
+go(S.tab);
+</script>
+</body>
+</html>
